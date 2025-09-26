@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* Cultural theme tokens (ported) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Turquoise / Aqua theme */
+  --color-primary: #00B4D8; /* Turquoise */
+  --color-secondary: #0077A3; /* Deep aqua/teal */
+  --color-accent: #5AD7F2; /* Light aqua */
+  --color-background: #FFFFFF; /* clean white */
+  --color-surface: #E6F7FB; /* light aqua surface */
+  --color-text-primary: #0F172A; /* slate-900 */
+  --color-text-secondary: #334155; /* slate-700 */
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
+
+  --shadow-archaeological: 0 4px 12px rgba(44, 24, 16, 0.1);
+  --shadow-subtle: 0 2px 8px rgba(44, 24, 16, 0.05);
+  --transition-cultural: 300ms ease-out;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility bg-archaeological-layer {
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-background) 100%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility text-gradient-cultural {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body, Arial, Helvetica, sans-serif);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+  h1,h2,h3,h4,h5,h6 { color: var(--color-text-primary); line-height: 1.3; }
+  footer {
+    background: linear-gradient(180deg, rgba(0,180,216,0.12) 0%, rgba(0,119,163,0.28) 100%);
+  }
+  
+  /* Modern scrollbar styles */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary { @apply rounded-lg px-6 py-3 text-white transition-all hover:scale-[1.02]; background-color: var(--color-primary); box-shadow: var(--shadow-archaeological); }
+  .btn-primary:hover { background-color: #0093B3; }
+  .btn-secondary { @apply rounded-lg px-6 py-3 text-white transition-all hover:scale-[1.02]; background-color: var(--color-secondary); box-shadow: var(--shadow-archaeological); }
+  .btn-secondary:hover { background-color: #005F82; }
+  .btn-accent { @apply rounded-lg px-6 py-3 text-white transition-all hover:scale-[1.02]; background-color: var(--color-accent); box-shadow: var(--shadow-archaeological); }
+  .btn-accent:hover { background-color: #34C6E6; }
+  .card-cultural { @apply rounded-lg border p-6 transition-all bg-white hover:translate-y-[-2px]; border-color: var(--color-surface); box-shadow: var(--shadow-subtle); }
+  .card-cultural:hover { box-shadow: var(--shadow-archaeological); }
+  .input-cultural { @apply w-full rounded-lg border px-4 py-3 transition-all; background-color: #FEFDF8; border-color: var(--color-surface); }
 }
+

@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Crimson_Text, Montserrat, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import NavBar from "@/app/components/NavBar";
+import AOSProvider from "@/app/components/AOSProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const headlines = Crimson_Text({ weight: ["400","600"], subsets: ["latin"], variable: "--font-headlines" });
+const body = Source_Sans_3({ weight: ["400","500"], subsets: ["latin"], variable: "--font-body" });
+const cta = Montserrat({ weight: ["500","600"], subsets: ["latin"], variable: "--font-cta" });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -24,10 +21,71 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${headlines.variable} ${body.variable} ${cta.variable} antialiased`}>
+        <AOSProvider />
+        <header className="bg-white shadow-cultural-subtle sticky top-0 z-[2000]">
+          <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-14 md:h-16">
+              <div className="flex items-center">
+                <span className="font-headlines text-2xl font-semibold text-primary">Tunisia Explorer</span>
+              </div>
+              <NavBar />
+            </div>
+          </nav>
+        </header>
         {children}
+        <footer className="bg-gradient-to-br from-slate-800 to-slate-900 text-white py-16 mt-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="lg:col-span-2">
+                <div className="flex items-center mb-6">
+                  <span className="font-headlines text-2xl font-semibold text-white">Tunisia Explorer</span>
+                </div>
+                <p className="text-gray-200 font-body leading-relaxed max-w-md">
+                  Votre passerelle vers les trésors culturels, archéologiques et naturels de la Tunisie.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-headlines text-lg font-semibold mb-6 text-white">Navigation</h3>
+                <ul className="space-y-3 text-gray-200">
+                  <li><Link href="/regional-explorer" className="hover:text-primary transition-colors">Régions</Link></li>
+                  <li><Link href="/cultural-heritage-timeline" className="hover:text-primary transition-colors">Patrimoine</Link></li>
+                  <li><Link href="/natural-wonders-gallery" className="hover:text-primary transition-colors">Nature</Link></li>
+                  <li><Link href="/authentic-stays-finder" className="hover:text-primary transition-colors">Hébergements</Link></li>
+                  <li><Link href="/travelers-toolkit" className="hover:text-primary transition-colors">Guide Pratique</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-headlines text-lg font-semibold mb-6 text-white">Contact</h3>
+                <ul className="space-y-3 text-gray-200">
+                  <li className="flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    info@tunisia-explorer.tn
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    +216 71 123 456
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Avenue Habib Bourguiba<br/>1000 Tunis, Tunisie
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="border-t border-gray-600 mt-12 pt-8 text-center text-gray-300 font-body">
+              © 2025 Tunisia Explorer. Tous droits réservés.
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
